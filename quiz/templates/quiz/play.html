@@ -1,0 +1,13 @@
+<h2>Питання {{ number }} з {{ total }}</h2>
+<p>Гравець: {{ game.player.name }} | Очки: {{ game.score }}</p>
+<h3>{{ question.text }}</h3>
+<form method="post">
+    {% csrf_token %}
+    {% for answer in question.answers.all %}
+        <p>
+            <input type="radio" name="answer" value="{{ answer.id }}" required>
+            {{ answer.text }}
+        </p>
+    {% endfor %}
+    <button type="submit">Відповісти</button>
+</form>
