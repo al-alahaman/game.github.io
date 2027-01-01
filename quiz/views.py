@@ -42,3 +42,12 @@ def result(request, game_id):
     game.save()
     total = Question.objects.count()
     return render(request, 'quiz/result.html', {'game': game, 'total': total})
+
+
+def rules(request):
+    return render(request, 'quiz/rules.html')
+
+
+def leaderboard(request):
+    games = Game.objects.filter(finished=True).order_by('-score')[:10]
+    return render(request, 'quiz/leaderboard.html', {'games': games})
