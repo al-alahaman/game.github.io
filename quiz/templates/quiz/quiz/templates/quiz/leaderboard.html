@@ -1,0 +1,9 @@
+<h1>Найкращі результати</h1>
+<ol>
+    {% for game in games %}
+        <li>{{ game.player.name }}: {{ game.score }}</li>
+    {% empty %}
+        <li>Ще ніхто не зіграв</li>
+    {% endfor %}
+</ol>
+<a href="{% url 'home' %}">На головну</a>
